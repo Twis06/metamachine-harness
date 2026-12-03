@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Terminal harness · MetaMachine</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { font: 100%/1.5 system-ui, sans-serif; color: #141414; background: white; }
+    body { max-width: 74rem; padding: 0 clamp(1rem, 5vw, 4rem) 3rem; margin: auto; }
+    header, nav, .workflow-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: .75rem 1.5rem; }
+    header { justify-content: space-between; align-items: center; padding: 1.15rem 0; border-bottom: 2px solid; }
+    .brand { font-weight: 750; letter-spacing: -.035em; }
+    a { color: inherit; text-underline-offset: .22em; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 2px solid black; outline-offset: 3px; }
+    h1 { margin: 2.5rem 0 .35rem; font-size: clamp(2.6rem, 7vw, 5.5rem); line-height: 1; letter-spacing: -.065em; }
+    .count, code, .project, .effect { font: .88rem/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .count { margin: .85rem 0 2.5rem; color: #525252; }
+    .workflow, #roadmap { margin-top: 2rem; border-top: 2px solid; padding-top: 1rem; }
+    h2, h3, p { margin: 0; }
+    h2 { font-size: clamp(1.25rem, 3.2vw, 1.85rem); letter-spacing: -.04em; overflow-wrap: anywhere; }
+    .project { color: #535353; }
+    .description { margin: .6rem 0 1rem; max-width: 76ch; }
+    .step { display: grid; grid-template-columns: minmax(7rem, .32fr) minmax(0, 1fr); gap: .75rem; padding: 1.1rem 0; border-top: 1px solid #bbb; }
+    h3 { font-size: 1rem; overflow-wrap: anywhere; }
+    .effect { display: block; color: #515151; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 .5rem; padding: .55rem .8rem; border: 1px solid #292929; }
+    .step p, #roadmap li { max-width: 75ch; }
+    #roadmap ol { padding-left: 1.6rem; }
+    #roadmap li { padding: .4rem 0 .4rem .4rem; }
+    footer { border-top: 1px solid #aaa; margin-top: 2rem; padding-top: 1rem; }
+    @media (max-width: 40rem) { .step { grid-template-columns: 1fr; } .effect { display: inline; margin-left: .65rem; } .step h3 { display: inline; } }
+  </style>
+</head>
+<body>
+  <header><span class="brand">MetaMachine</span><nav aria-label="Catalog"><a href="#tools">Tools</a><a href="#roadmap">Roadmap</a><a href="https://github.com/Chenaah/metamachine_next/tree/benli/dev">Source repository ↗</a></nav></header>
+  <main>
+    <h1 id="tools">Terminal harness</h1>
+    <p class="count">1 workflow · 6 commands · benli/dev</p>
+    <section class="workflow"><div class="workflow-title"><h2>onion-pick-place</h2><span class="project">module_tracking</span></div><p class="description">Check, rehearse, or perform an attended Onion 007 pick and place. Inspect a saved run with mos place --inspect.</p><div class="step"><div><h3>controller</h3><span class="effect">read_only</span></div><div><pre><code>mos controller status</code></pre><p>Check the loaded arm, feed, drive and board state.</p></div></div><div class="step"><div><h3>observe</h3><span class="effect">read_only</span></div><div><pre><code>mos modules robot target</code></pre><p>Inspect the tracked target, source views and snapshot ID.</p></div></div><div class="step"><div><h3>check</h3><span class="effect">check</span></div><div><pre><code>mos place --check --json --output NEW_RUN_DIRECTORY</code></pre><p>With the arm disabled and tracker active, check the observed pose, plan and twin. Supply a fresh directory for each invocation.</p></div></div><div class="step"><div><h3>rehearse</h3><span class="effect">simulation</span></div><div><pre><code>mos place --rehearse --json --output NEW_RUN_DIRECTORY</code></pre><p>With the arm disabled and Controller idle, rehearse through its simulator and check the return to the disabled hardware feed.</p></div></div><div class="step"><div><h3>run</h3><span class="effect">hardware_motion</span></div><div><pre><code>mos place --json --output NEW_RUN_DIRECTORY</code></pre><p>Use an attended terminal. Relay this run&#x27;s path review, wait for operator clearance and use the same terminal for confirmation. Check placement and shutdown in the receipt.</p></div></div><div class="step"><div><h3>inspect</h3><span class="effect">read_only</span></div><div><pre><code>mos place --inspect EXISTING_RUN_DIRECTORY</code></pre><p>Recover a saved receipt by directory after a disconnect. An incomplete result leaves execution uncertain. Check Controller before considering another movement.</p></div></div></section>
+    <section id="roadmap">
+      <h2>Recommended next workflows</h2>
+      <p class="description">Proposed in build order. Each one gives the agent a decision it can make from terminal evidence.</p>
+      <ol>
+        <li><strong>Bench readiness.</strong> Combine controller status, robot identity, board state and tracking freshness. Report the first unmet prerequisite before a motion request.</li>
+        <li><strong>Observe and localize.</strong> Pair the tracked target with a camera image from the same snapshot. Return its age, coordinate frame and calibration so the agent can decide whether to use it.</li>
+        <li><strong>Run inspection and recovery.</strong> Extend the Onion receipt across workflows. Given a run reference, report the last observed action, object verdict and shutdown state so an agent can recover after a lost reply.</li>
+        <li><strong>Target following.</strong> Wrap the existing attended open-gripper follower. Report target and measured hand positions, tracking loss, and how the run ended.</li>
+        <li><strong>Robot validation and assembly planning.</strong> Validate a modular robot graph, run the assembly planner in simulation, and return the plan or the first infeasible step with its replay.</li>
+        <li><strong>Policy rehearsal.</strong> Rehearse a packaged locomotion policy against its robot in simulation. Report observation/action compatibility and measured motion before considering transfer.</li>
+      </ol>
+      <p>Design reference · <a href="https://openrua.ai/uni-robot-agent">OpenRUA robot-use harness</a></p>
+    </section>
+  </main>
+  <footer>Source revision · <a href="https://github.com/Chenaah/metamachine_next/commit/a68dab806dedf5dc9e113f66eaf82d6007f208e7"><code>a68dab80</code></a></footer>
+</body>
+</html>
