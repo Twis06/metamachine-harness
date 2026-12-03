@@ -1,2 +1,20 @@
-# metamachine-harness
-Public catalog of MetaMachine terminal workflows
+<header><span class="brand">MetaMachine</span><nav aria-label="Catalog"><a href="#tools">Tools</a><a href="#roadmap">Roadmap</a><a href="https://github.com/Chenaah/metamachine_next/tree/benli/dev">Source repository ↗</a></nav></header>
+  <main>
+    <h1 id="tools">Terminal harness</h1>
+    <p class="count">1 workflow · 6 commands · benli/dev</p>
+    <section class="workflow"><div class="workflow-title"><h2>onion-pick-place</h2><span class="project">module_tracking</span></div><p class="description">Check, rehearse, or perform an attended Onion 007 pick and place. Inspect a saved run with mos place --inspect.</p><div class="step"><div><h3>controller</h3><span class="effect">read_only</span></div><div><pre><code>mos controller status</code></pre><p>Check the loaded arm, feed, drive and board state.</p></div></div><div class="step"><div><h3>observe</h3><span class="effect">read_only</span></div><div><pre><code>mos modules robot target</code></pre><p>Inspect the tracked target, source views and snapshot ID.</p></div></div><div class="step"><div><h3>check</h3><span class="effect">check</span></div><div><pre><code>mos place --check --json --output NEW_RUN_DIRECTORY</code></pre><p>With the arm disabled and tracker active, check the observed pose, plan and twin. Supply a fresh directory for each invocation.</p></div></div><div class="step"><div><h3>rehearse</h3><span class="effect">simulation</span></div><div><pre><code>mos place --rehearse --json --output NEW_RUN_DIRECTORY</code></pre><p>With the arm disabled and Controller idle, rehearse through its simulator and check the return to the disabled hardware feed.</p></div></div><div class="step"><div><h3>run</h3><span class="effect">hardware_motion</span></div><div><pre><code>mos place --json --output NEW_RUN_DIRECTORY</code></pre><p>Use an attended terminal. Relay this run&#x27;s path review, wait for operator clearance and use the same terminal for confirmation. Check placement and shutdown in the receipt.</p></div></div><div class="step"><div><h3>inspect</h3><span class="effect">read_only</span></div><div><pre><code>mos place --inspect EXISTING_RUN_DIRECTORY</code></pre><p>Recover a saved receipt by directory after a disconnect. An incomplete result leaves execution uncertain. Check Controller before considering another movement.</p></div></div></section>
+    <section id="roadmap">
+      <h2>Recommended next workflows</h2>
+      <p class="description">Proposed in build order. Each one gives the agent a decision it can make from terminal evidence.</p>
+      <ol>
+        <li><strong>Bench readiness.</strong> Combine controller status, robot identity, board state and tracking freshness. Report the first unmet prerequisite before a motion request.</li>
+        <li><strong>Observe and localize.</strong> Pair the tracked target with a camera image from the same snapshot. Return its age, coordinate frame and calibration so the agent can decide whether to use it.</li>
+        <li><strong>Run inspection and recovery.</strong> Extend the Onion receipt across workflows. Given a run reference, report the last observed action, object verdict and shutdown state so an agent can recover after a lost reply.</li>
+        <li><strong>Target following.</strong> Wrap the existing attended open-gripper follower. Report target and measured hand positions, tracking loss, and how the run ended.</li>
+        <li><strong>Robot validation and assembly planning.</strong> Validate a modular robot graph, run the assembly planner in simulation, and return the plan or the first infeasible step with its replay.</li>
+        <li><strong>Policy rehearsal.</strong> Rehearse a packaged locomotion policy against its robot in simulation. Report observation/action compatibility and measured motion before considering transfer.</li>
+      </ol>
+      <p>Design reference · <a href="https://openrua.ai/uni-robot-agent">OpenRUA robot-use harness</a></p>
+    </section>
+  </main>
+  <footer>Source revision · <a href="https://github.com/Chenaah/metamachine_next/commit/6c215fe0bd6436889077d9169e1b79567ce3134b"><code>6c215fe0</code></a></footer>
